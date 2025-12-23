@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="InstaBox - بريد إلكتروني مؤقت فوري ومجاني. استقبل رسائلك بدون تسجيل.">
+    <meta name="keywords" content="بريد مؤقت, بريد وهمي, temp mail, disposable email">
+    <meta name="theme-color" content="#0a0a0f">
+    <title>InstaBox - بريد إلكتروني مؤقت فوري | Instant Temporary Email</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- QR Code Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+
+<body data-theme="dark">
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+    </div>
+
+    <!-- Header Ad -->
+    <div class="ad-container ad-header">
+        <div class="ad-placeholder" id="ad-header">
+            <span class="ad-label">📢 <span data-i18n="ad">إعلان</span></span>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <button id="theme-toggle" class="icon-btn" title="تبديل الثيم">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5" />
+                    <path
+                        d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+            </button>
+            <button id="lang-toggle" class="icon-btn lang-btn">
+                <span id="current-lang">EN</span>
+            </button>
+            <button id="sound-toggle" class="icon-btn" title="الصوت">
+                <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+                </svg>
+                <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <line x1="23" y1="9" x2="17" y2="15" />
+                    <line x1="17" y1="9" x2="23" y2="15" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Hero -->
+        <header class="hero">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 64 64" fill="none">
+                        <defs>
+                            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#00d4ff" />
+                                <stop offset="100%" style="stop-color:#7c3aed" />
+                            </linearGradient>
+                        </defs>
+                        <rect x="4" y="12" width="56" height="40" rx="4" stroke="url(#logoGradient)" stroke-width="3"
+                            fill="none" />
+                        <path d="M4 16L32 36L60 16" stroke="url(#logoGradient)" stroke-width="3" fill="none" />
+                        <circle cx="50" cy="14" r="10" fill="url(#logoGradient)" /><text x="50" y="18"
+                            text-anchor="middle" fill="white" font-size="12" font-weight="bold">!</text>
+                    </svg>
+                </div>
+                <h1 class="logo-text">Insta<span>Box</span></h1>
+            </div>
+            <p class="tagline" data-i18n="tagline">بريدك المؤقت الفوري • احصل على بريد إلكتروني في ثانية واحدة</p>
+        </header>
+
+        <!-- Service Selector -->
+        <div class="service-selector glass-card">
+            <span data-i18n="selectService">اختر الخدمة:</span>
+            <div class="service-tabs">
+                <button class="service-tab active" data-service="1secmail">1secmail</button>
+                <button class="service-tab" data-service="mailtm">mail.tm</button>
+            </div>
+        </div>
+
+        <!-- Email Card -->
+        <section class="email-card glass-card">
+            <div class="email-header">
+                <div class="email-icon pulse">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                        <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                </div>
+                <h2 data-i18n="yourEmail">بريدك الإلكتروني المؤقت</h2>
+            </div>
+
+            <!-- Custom Email Input -->
+            <div class="custom-email-row">
+                <input type="text" id="custom-name" placeholder="اسم مخصص (اختياري)" data-i18n-placeholder="customName"
+                    class="custom-name-input">
+                <span class="at-symbol">@</span>
+                <select id="domain-select" class="domain-select"></select>
+                <button id="apply-custom-btn" class="btn btn-small" data-i18n="apply">تطبيق</button>
+            </div>
+
+            <div class="email-display">
+                <input type="text" id="email-address" readonly value="جاري إنشاء البريد..." class="email-input">
+                <button id="copy-btn" class="btn-icon" title="نسخ">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="9" width="13" height="13" rx="2" />
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                    <span class="copy-tooltip" data-i18n="copied">تم النسخ!</span>
+                </button>
+            </div>
+
+            <!-- QR Code Section -->
+            <div class="qr-section">
+                <div class="qr-code" id="qr-code"></div>
+                <p class="qr-label" data-i18n="scanQR">امسح للحصول على البريد</p>
+            </div>
+
+            <div class="email-actions">
+                <button id="new-email-btn" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 4v6h-6" />
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                    </svg>
+                    <span data-i18n="newEmail">بريد جديد</span>
+                </button>
+                <button id="refresh-btn" class="btn btn-secondary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="1 4 1 10 7 10" />
+                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+                    </svg>
+                    <span data-i18n="refresh">تحديث</span>
+                </button>
+                <div class="auto-refresh-toggle">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="auto-refresh-toggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-label" data-i18n="autoRefresh">تحديث تلقائي</span>
+                    <span id="countdown" class="countdown">5</span>
+                </div>
+            </div>
+
+            <!-- Share Buttons -->
+            <div class="share-section">
+                <span data-i18n="shareVia">مشاركة عبر:</span>
+                <div class="share-buttons">
+                    <button class="share-btn whatsapp" id="share-whatsapp" title="WhatsApp">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                        </svg>
+                    </button>
+                    <button class="share-btn telegram" id="share-telegram" title="Telegram">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                        </svg>
+                    </button>
+                    <button class="share-btn twitter" id="share-twitter" title="Twitter">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
+                    </button>
+                    <button class="share-btn copy-link" id="share-copy" title="نسخ الرابط">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Email History -->
+            <div class="history-section">
+                <div class="history-header">
+                    <span data-i18n="recentEmails">آخر العناوين:</span>
+                    <button id="clear-history" class="btn-link" data-i18n="clearAll">مسح الكل</button>
+                </div>
+                <div class="history-list" id="history-list"></div>
+            </div>
+        </section>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <section class="inbox-section glass-card">
+                <div class="inbox-header">
+                    <div class="inbox-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+                            <path
+                                d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+                        </svg>
+                        <h3 data-i18n="inbox">صندوق الوارد</h3>
+                        <span id="message-count" class="message-count">0</span>
+                    </div>
+                    <div class="inbox-status">
+                        <span id="expiry-timer" class="expiry-timer">⏱️ 10:00</span>
+                        <div class="status-dot" id="status-dot"></div>
+                        <span id="status-text" data-i18n="connected">متصل</span>
+                    </div>
+                </div>
+
+                <div class="inbox-content" id="inbox-content">
+                    <div class="empty-inbox" id="empty-inbox">
+                        <div class="empty-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="17 8 12 3 7 8" />
+                                <line x1="12" y1="3" x2="12" y2="15" />
+                            </svg>
+                        </div>
+                        <h4 data-i18n="waitingMessages">في انتظار الرسائل...</h4>
+                        <p data-i18n="sendToAddress">أرسل بريداً إلى العنوان أعلاه وسيظهر هنا فوراً</p>
+                        <div class="waiting-animation"><span></span><span></span><span></span></div>
+                    </div>
+                    <div class="messages-list" id="messages-list"></div>
+                </div>
+            </section>
+
+            <aside class="sidebar">
+                <div class="ad-container ad-sidebar">
+                    <div class="ad-placeholder" id="ad-sidebar">
+                        <span class="ad-label">📢 <span data-i18n="ad">إعلان</span></span>
+                    </div>
+                </div>
+
+                <div class="features-card glass-card">
+                    <h4>✨ <span data-i18n="features">المميزات</span></h4>
+                    <ul class="features-list">
+                        <li><span class="feature-icon">⚡</span><span data-i18n="feature1">بريد فوري بدون تسجيل</span>
+                        </li>
+                        <li><span class="feature-icon">🔒</span><span data-i18n="feature2">خصوصية تامة</span></li>
+                        <li><span class="feature-icon">🌐</span><span data-i18n="feature3">دومينات متعددة</span></li>
+                        <li><span class="feature-icon">📱</span><span data-i18n="feature4">QR Code للمشاركة</span></li>
+                        <li><span class="feature-icon">🆓</span><span data-i18n="feature5">مجاني 100%</span></li>
+                    </ul>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-card glass-card">
+                    <h4>📊 <span data-i18n="stats">إحصائياتك</span></h4>
+                    <div class="stat-row">
+                        <span data-i18n="totalReceived">إجمالي المستلم:</span>
+                        <span id="total-received" class="stat-num">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span data-i18n="emailsGenerated">عناوين تم إنشاؤها:</span>
+                        <span id="emails-generated" class="stat-num">0</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Message Modal -->
+    <div class="modal-overlay" id="message-modal">
+        <div class="modal glass-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                        <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                    <h3 id="modal-subject">عنوان الرسالة</h3>
+                </div>
+                <button class="modal-close" id="modal-close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-meta">
+                <div class="meta-item"><span class="meta-label" data-i18n="from">من:</span><span id="modal-from"
+                        class="meta-value"></span></div>
+                <div class="meta-item"><span class="meta-label" data-i18n="date">التاريخ:</span><span id="modal-date"
+                        class="meta-value"></span></div>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="modal-download">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <span data-i18n="download">تحميل</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="ad-container ad-footer">
+            <div class="ad-placeholder" id="ad-footer">
+                <span class="ad-label">📢 <span data-i18n="ad">إعلان</span></span>
+            </div>
+        </div>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="footer-logo">📬 InstaBox</span>
+                <p data-i18n="footerDesc">بريدك المؤقت الفوري والآمن</p>
+            </div>
+            <div class="footer-copyright">
+                <p>© 2024 InstaBox. <span data-i18n="allRights">جميع الحقوق محفوظة</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Notification Sound -->
+    <audio id="notification-sound" preload="auto">
+        <source
+            src="data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAABhgC7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7//////////////////////////////////////////////////////////////////8AAAAATGF2YzU4LjEzAAAAAAAAAAAAAAAAJAAAAAAAAAAAAYYNbrOcAAAAAAD/+9DEAAAIAAaX9AAAAT01Jr/WEACQAAAH/y7/5d/8u53f/yn//l3/y7nc7v/5T/8pznOc7nP/5T/8p//KfznOc7ndjv/l3/y7/5dzu/+Xf/Lv/l3Pc7v/l3/y7/5dz3O7/5d/8u/+Xc9zu/+Xf/Lv/l3O7/5d/8u5znOc5znOc5znOc5znOc5zud3/y7nc7v/l3/y7nuc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znP/7UMQfg8AAAaQAAAAgAAA0gAAABDnOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5z/+1DEJYPAAAGkAAAAIAAANIAAAATnOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5znOc5w=="
+            type="audio/mp3">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

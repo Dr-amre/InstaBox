@@ -1,0 +1,16 @@
+{
+    "name": "InstaBox",
+    "short_name": "InstaBox",
+    "description": "بريد إلكتروني مؤقت فوري | Instant Temporary Email",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0a0a0f",
+    "theme_color": "#00d4ff",
+    "icons": [
+        {
+            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='12' width='56' height='40' rx='4' stroke='%2300d4ff' stroke-width='3' fill='none'/><path d='M4 16L32 36L60 16' stroke='%2300d4ff' stroke-width='3'/></svg>",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ]
+}
